@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcus: The Stubborn Racer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-wrapper">
+        <div class="hud">
+            <div class="stat-box">
+                <span>⛽ Fuel:</span>
+                <div class="fuel-bar-container">
+                    <div id="fuel-bar"></div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <span>🏁 Dist: <span id="distance">0</span> m</span>
+            </div>
+            <div class="stat-box">
+                <span>💰 Coins: <span id="coins">0</span></span>
+            </div>
+            <div class="stat-box">
+                <span>⚡ Speed: <span id="speed-display">0</span> km/h</span>
+            </div>
+        </div>
+
+        <div id="game-container">
+            <div id="background"></div>
+            <div id="player" class="car">
+                <div class="helmet"></div>
+            </div>
+            <div id="arcus-msg">พร้อมซิ่งยัง?</div>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <h1>ARCUS RACING</h1>
+            <p>หลบสิ่งกีดขวาง | เก็บเหรียญ | เติมน้ำมัน</p>
+            <p class="warning">*ระวัง: Arcus ไม่ค่อยเชื่อฟังคำสั่งคุณเท่าไหร่*</p>
+            <button onclick="startGame()">เริ่มแข่ง (Start)</button>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>GAME OVER</h1>
+            <p>ระยะทางที่ได้: <span id="final-score">0</span> m</p>
+            <p id="death-reason"></p>
+            <button onclick="location.reload()">แข่งใหม่</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

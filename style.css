@@ -1,0 +1,200 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-wrapper {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    background-color: #333;
+    border: 4px solid #1a2b4c; /* สีกรมท่า Redbull theme */
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* HUD UI */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+    font-weight: bold;
+}
+
+.fuel-bar-container {
+    width: 100px;
+    height: 10px;
+    background: #555;
+    border: 1px solid white;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+#fuel-bar {
+    width: 100%;
+    height: 100%;
+    background: #ffcc00; /* สีเหลือง */
+    transition: width 0.2s;
+}
+
+/* Game Area */
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#background {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to bottom, #87CEEB 30%, #555 30%); /* ท้องฟ้าและถนน */
+    background-image: 
+        linear-gradient(to bottom, #87CEEB 30%, #444 30%, #333 100%),
+        repeating-linear-gradient(90deg, transparent 0, transparent 40px, #fff 40px, #fff 80px);
+    background-size: 100% 100%, 100% 20px;
+    background-position: 0 0, 0 75%; /* เส้นถนน */
+    background-repeat: no-repeat, repeat-x;
+    z-index: 1;
+}
+
+/* Player Car (Arcus) */
+.car {
+    position: absolute;
+    width: 80px;
+    height: 40px;
+    background: #1a2b4c; /* Dark Blue */
+    border-radius: 5px 15px 5px 5px;
+    border-bottom: 4px solid #cc0000; /* Red line */
+    z-index: 5;
+    transition: top 0.2s ease-out; /* Smooth movement but slightly lagging feel */
+}
+
+/* Helmet / Cockpit */
+.helmet {
+    position: absolute;
+    top: -10px;
+    left: 30px;
+    width: 20px;
+    height: 15px;
+    background: #ffcc00; /* Yellow Helmet */
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+/* Arcus Speech Bubble */
+#arcus-msg {
+    position: absolute;
+    top: 20%; /* Default pos */
+    left: 100px;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    border: 1px solid black;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+/* Obstacles & Items */
+.obstacle {
+    position: absolute;
+    background: #d32f2f; /* Red obstacle */
+    border: 2px solid #fff;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 10px;
+}
+
+.coin {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: gold;
+    border-radius: 50%;
+    border: 2px solid orange;
+    z-index: 3;
+    box-shadow: 0 0 10px gold;
+}
+
+.fuel-tank {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    background: #4CAF50; /* Green */
+    border: 2px solid white;
+    z-index: 3;
+    content: "F";
+}
+
+.oil-slick {
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    background: #000;
+    border-radius: 50%;
+    opacity: 0.8;
+    z-index: 2;
+}
+
+/* Overlays */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 100;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 20px;
+    background: #ffcc00;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #fff;
+}
+
+.warning {
+    color: #ff6666;
+    font-size: 14px;
+    margin-top: 5px;
+}
